@@ -565,14 +565,66 @@ describe("Visualizer", () => {
   });
 
   describe("_draw with autoCenter", () => {
-    it("draw with autoCenter and playing calls centerToCurrentTime", () => {
+    it("draw with autoCenter and playing calls followPlayhead", () => {
       mockWaveform.playing = true;
       const vis = createVisualizer({ autoCenter: true });
       initVisualizer(vis);
-      const spy = jest.spyOn(vis, "centerToCurrentTime");
+      const spy = jest.spyOn(vis, "followPlayhead");
       vis.draw(false);
       flushRaf();
       expect(spy).toHaveBeenCalled();
+      vis.destroy();
+    });
+  });
+
+  describe("followPlayhead", () => {
+    function playAt(vis: ReturnType<typeof createVisualizer>, event: string, position: number) {
+      const handler = (mockWaveform.on as jest.Mock).mock.calls.find((c: unknown[]) => c[0] === event)?.[1] as (
+        time: number,
+      ) => void;
+      handler(position * 10);
+    }
+
+    it("pins the playhead at 85% only after it crosses the anchor", () => {
+      mockWaveform.playing = true;
+      const vis = createVisualizer({ autoCenter: true });
+      initVisualizer(vis);
+      vis.setZoom(2);
+      vis.setScrollLeft(0.1);
+
+      playAt(vis, "playing", 0.3);
+      expect(vis.getScrollLeft()).toBeCloseTo(0.1, 6);
+
+      playAt(vis, "playing", 0.55);
+      expect(vis.getScrollLeft()).toBeCloseTo(0.55 - (0.85 * 800) / vis.fullWidth, 6);
+
+      for (const position of [0.6, 0.7, 0.8]) {
+        playAt(vis, "playing", position);
+        expect((position - vis.getScrollLeft()) * vis.fullWidth).toBeCloseTo(0.85 * 800, 0);
+      }
+      vis.destroy();
+    });
+
+    it("does not pull back after a seek inside the viewport", () => {
+      mockWaveform.playing = true;
+      const vis = createVisualizer({ autoCenter: true });
+      initVisualizer(vis);
+      vis.setZoom(2);
+      vis.setScrollLeft(0.1);
+      playAt(vis, "playing", 0.3);
+      const before = vis.getScrollLeft();
+
+      playAt(vis, "seek", 0.35);
+      expect(vis.getScrollLeft()).toBe(before);
+      vis.destroy();
+    });
+
+    it("never scrolls at zoom 1", () => {
+      mockWaveform.playing = true;
+      const vis = createVisualizer({ autoCenter: true });
+      initVisualizer(vis);
+      playAt(vis, "playing", 0.9);
+      expect(vis.getScrollLeft()).toBe(0);
       vis.destroy();
     });
   });

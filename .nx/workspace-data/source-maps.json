@@ -1,0 +1,1966 @@
+{
+  "web/libs/app-common": {
+    "root": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "web/libs/app-common/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "web/libs/app-common/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "web/libs/app-common/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "web/libs/app-common/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "web/libs/app-common/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageMain": [
+      "web/libs/app-common/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "web/libs/app-common/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "web/libs/app-common/package.json",
+      "nx/core/package-json"
+    ],
+    "$schema": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.executor": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.outputs": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options.lintFilePatterns": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.executor": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.outputs": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.jestConfig": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.passWithNoTests": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations.ci": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations.ci.ci": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations.ci.codeCoverage": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.executor": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.outputs": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.jestConfig": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.passWithNoTests": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.ci": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.codeCoverage": [
+      "web/libs/app-common/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "web/libs/core": {
+    "root": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "web/libs/core/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "web/libs/core/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "web/libs/core/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "web/libs/core/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "web/libs/core/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageMain": [
+      "web/libs/core/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "web/libs/core/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "web/libs/core/package.json",
+      "nx/core/package-json"
+    ],
+    "$schema": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.executor": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.outputs": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.jestConfig": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.passWithNoTests": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.ci": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.codeCoverage": [
+      "web/libs/core/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "web/libs/datamanager": {
+    "root": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "web/libs/datamanager/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "web/libs/datamanager/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "web/libs/datamanager/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "web/libs/datamanager/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "web/libs/datamanager/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageMain": [
+      "web/libs/datamanager/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "web/libs/datamanager/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "web/libs/datamanager/package.json",
+      "nx/core/package-json"
+    ],
+    "$schema": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.executor": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.compiler": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.webpackConfig": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.main": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.outputPath": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.isolatedConfig": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.generatePackageJson": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.extractLicenses": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.optimization": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.sourceMap": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.vendorChunk": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.optimization": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.sourceMap": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.namedChunks": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.extractLicenses": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.vendorChunk": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.executor": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.outputs": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.jestConfig": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.passWithNoTests": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.ci": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.codeCoverage": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.executor": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.options": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.options.cwd": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.options.command": [
+      "web/libs/datamanager/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "web/libs/editor": {
+    "root": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "web/libs/editor/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "web/libs/editor/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "web/libs/editor/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "web/libs/editor/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "web/libs/editor/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageMain": [
+      "web/libs/editor/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "web/libs/editor/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "web/libs/editor/package.json",
+      "nx/core/package-json"
+    ],
+    "$schema": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.executor": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.compiler": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.webpackConfig": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.index": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.main": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.outputPath": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.isolatedConfig": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.generatePackageJson": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.assets": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.extractLicenses": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.optimization": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.sourceMap": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.vendorChunk": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.optimization": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.sourceMap": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.namedChunks": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.extractLicenses": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.vendorChunk": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.executor": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.defaultConfiguration": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options.port": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options.buildTarget": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options.hmr": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options.watch": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options.liveReload": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.development": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.development.buildTarget": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.executor": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options.buildTarget": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options.port": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.executor": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.outputs": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.jestConfig": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.passWithNoTests": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.ci": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.codeCoverage": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.integration": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.integration.executor": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.integration.options": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.integration.options.cypressConfig": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.integration.options.testingType": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.integration.options.baseUrl": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.executor": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.options": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.options.cwd": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.options.command": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.docs": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.docs.executor": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.docs.options": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.docs.options.cwd": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.docs.options.command": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-antd-no-reset": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-antd-no-reset.executor": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-antd-no-reset.options": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-antd-no-reset.options.command": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-antd-no-reset.options.cwd": [
+      "web/libs/editor/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "web/libs/frontend-test": {
+    "root": [
+      "web/libs/frontend-test/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "web/libs/frontend-test/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:public": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.nx-release-publish": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.nx-release-publish.executor": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.nx-release-publish.dependsOn": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.nx-release-publish.options": [
+      "web/libs/frontend-test/package.json",
+      "nx/core/package-json"
+    ],
+    "$schema": [
+      "web/libs/frontend-test/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "web/libs/frontend-test/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "web/libs/frontend-test/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "web/libs/ui": {
+    "root": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "web/libs/ui/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "web/libs/ui/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "web/libs/ui/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "web/libs/ui/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "web/libs/ui/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageMain": [
+      "web/libs/ui/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "web/libs/ui/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "web/libs/ui/package.json",
+      "nx/core/package-json"
+    ],
+    "$schema": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.executor": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.compiler": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.webpackConfig": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.main": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.outputPath": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.isolatedConfig": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.generatePackageJson": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.executor": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.outputs": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.jestConfig": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.passWithNoTests": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations.ci": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations.ci.ci": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations.ci.codeCoverage": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.executor": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.outputs": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.jestConfig": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.passWithNoTests": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.ci": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.codeCoverage": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.executor": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.options": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.configurations": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.options.port": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.options.configDir": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.configurations.ci": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.configurations.ci.quiet": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.executor": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.outputs": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.options": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.configurations": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.options.outputDir": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.options.configDir": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.configurations.ci": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.configurations.ci.quiet": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test-storybook": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test-storybook.executor": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test-storybook.options": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test-storybook.options.command": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.design-tokens": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.design-tokens.executor": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.design-tokens.options": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.design-tokens.options.command": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.design-tokens.options.cwd": [
+      "web/libs/ui/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "web/apps/labelstudio": {
+    "root": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.executor": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.compiler": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.outputPath": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.index": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.baseHref": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.main": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.assets": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.styles": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.scripts": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.isolatedConfig": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.webpackConfig": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.extractLicenses": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.optimization": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.sourceMap": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.vendorChunk": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.fileReplacements": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.optimization": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.sourceMap": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.namedChunks": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.extractLicenses": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.vendorChunk": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.executor": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.defaultConfiguration": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options.buildTarget": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options.hmr": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.development": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.development.buildTarget": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.production": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.production.buildTarget": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.production.hmr": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.executor": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options.buildTarget": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.executor": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.outputs": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.jestConfig": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.passWithNoTests": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.ci": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.codeCoverage": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.executor": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.options": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.options.cwd": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.version.options.command": [
+      "web/apps/labelstudio/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "web/apps/labelstudio-e2e": {
+    "root": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "implicitDependencies": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "implicitDependencies.labelstudio": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e.executor": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e.options": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e.configurations": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e.options.cypressConfig": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e.options.baseUrl": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e.options.testingType": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e.configurations.production": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e.configurations.production.devServerTarget": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e.configurations.ci": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.e2e.configurations.ci.devServerTarget": [
+      "web/apps/labelstudio-e2e/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "web/apps/playground": {
+    "root": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.executor": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.compiler": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.outputPath": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.index": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.baseHref": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.main": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.assets": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.styles": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.scripts": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.isolatedConfig": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.webpackConfig": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.extractLicenses": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.optimization": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.sourceMap": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.vendorChunk": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.baseHref": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.fileReplacements": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.optimization": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.sourceMap": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.namedChunks": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.extractLicenses": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.vendorChunk": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.baseHref": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.executor": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.defaultConfiguration": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options.buildTarget": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options.port": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.options.hmr": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.development": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.development.buildTarget": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.production": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.production.buildTarget": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.production.hmr": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.executor": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options.buildTarget": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.executor": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.outputs": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.jestConfig": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.passWithNoTests": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.ci": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.codeCoverage": [
+      "web/apps/playground/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "web/libs/storybook": {
+    "root": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.executor": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.outputs": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.jestConfig": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.passWithNoTests": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations.ci": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations.ci.ci": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.configurations.ci.codeCoverage": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.executor": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.outputs": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.jestConfig": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.options.passWithNoTests": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.ci": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.unit.configurations.ci.codeCoverage": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.executor": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.options": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.configurations": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.options.port": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.options.configDir": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.options.assets": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.configurations.ci": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.storybook.configurations.ci.quiet": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.executor": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.outputs": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.options": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.configurations": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.options.outputDir": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.options.configDir": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.configurations.ci": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-storybook.configurations.ci.quiet": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test-storybook": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test-storybook.executor": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test-storybook.options": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test-storybook.options.command": [
+      "web/libs/storybook/project.json",
+      "nx/core/project-json"
+    ]
+  }
+}

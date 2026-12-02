@@ -37,6 +37,8 @@ const WHEEL_LINE_HEIGHT = 16;
 const MAX_WHEEL_DELTA = 100;
 // Safari emits gesturestart for two-finger scroll too; wait for a real scale change before taking over
 const PINCH_ACTIVATION_THRESHOLD = 0.015;
+// Playhead follow threshold as a fraction of the viewport width (Reaper-style edge scroll)
+const FOLLOW_ANCHOR = 0.85;
 
 interface PendingWheel {
   zoomDelta: number;
@@ -533,9 +535,8 @@ export class Visualizer extends Events<VisualizerEvents> {
   _draw(dry = false) {
     if (this.isDestroyed) return;
     if (!dry) {
-      // Center to the current time if playing and autoCenter are enabled
       if (this.wf.playing && this.autoCenter) {
-        this.centerToCurrentTime();
+        this.followPlayhead();
       }
       // Render all available channels using the renderer
       this.renderAvailableChannels();
@@ -602,6 +603,18 @@ export class Visualizer extends Events<VisualizerEvents> {
     const offset = this.width / 2 / this.zoomedWidth;
 
     this.setScrollLeft(clamp(this.currentTime - offset, 0, 1));
+  }
+
+  followPlayhead() {
+    if (this.zoom === 1) return;
+
+    const anchorX = this.width * FOLLOW_ANCHOR;
+    const x = (this.currentTime - this.scrollLeft) * this.fullWidth;
+
+    // Edge-scroll: pin at 85% once the playhead crosses the anchor or leaves the viewport in either direction
+    if (x < 0 || x > anchorX) {
+      this.setScrollLeft(this.currentTime - anchorX / this.fullWidth);
+    }
   }
 
   /**
