@@ -30,6 +30,32 @@ import type { Interactive } from "../Interaction/Interactive";
 
 const isSyncedBuffering = ff.isActive(ff.FF_SYNCED_BUFFERING);
 
+// Zoom curve: newZoom = zoom * exp(-deltaY * ZOOM_SENSITIVITY); slower 0.0015, faster 0.003
+const ZOOM_SENSITIVITY = 0.002;
+const WHEEL_LINE_HEIGHT = 16;
+// One mouse-wheel notch (~100px) then yields one ~x1.22 zoom step; trackpad pinch deltas stay below this
+const MAX_WHEEL_DELTA = 100;
+// Safari emits gesturestart for two-finger scroll too; wait for a real scale change before taking over
+const PINCH_ACTIVATION_THRESHOLD = 0.015;
+
+interface PendingWheel {
+  zoomDelta: number;
+  panDelta: number;
+  clientX: number;
+  clientY: number;
+}
+
+interface ZoomAnchor {
+  position: number;
+  screenX: number;
+}
+
+interface WebKitGestureEvent extends UIEvent {
+  scale: number;
+  clientX: number;
+  clientY: number;
+}
+
 interface VisualizerEvents {
   draw: (visualizer: Visualizer) => void;
   initialized: (visualizer: Visualizer) => void;
@@ -83,6 +109,13 @@ export class Visualizer extends Events<VisualizerEvents> {
   private audio!: WaveformAudio | null;
   private zoom = 1;
   private scrollLeft = 0;
+  private pendingWheel: PendingWheel | null = null;
+  private wheelRafId: number | null = null;
+  private pinchStartZoom: number | null = null;
+  private pinchAnchor: ZoomAnchor | null = null;
+  private pinchActive = false;
+  private pendingGestureScale: number | null = null;
+  private pinchSnapshot: HTMLCanvasElement | null = null;
   private renderId = 0;
   private amp = 1;
   private seekLocked = false;
@@ -452,6 +485,7 @@ export class Visualizer extends Events<VisualizerEvents> {
   setScrollLeft(value: number) {
     const maxScroll = this.scrollWidth / this.fullWidth;
     const clamped = clamp(value, 0, maxScroll);
+    this.scrollLeft = clamped;
     this.wrapper.scrollLeft = clamped * this.fullWidth;
   }
 
@@ -515,6 +549,17 @@ export class Visualizer extends Events<VisualizerEvents> {
 
   destroy() {
     if (this.isDestroyed) return;
+
+    if (this.wheelRafId !== null) {
+      cancelAnimationFrame(this.wheelRafId);
+      this.wheelRafId = null;
+    }
+    this.pendingWheel = null;
+    this.pendingGestureScale = null;
+    this.pinchStartZoom = null;
+    this.pinchAnchor = null;
+    this.pinchActive = false;
+    this.pinchSnapshot = null;
 
     this.invoke("destroy", [this]);
     this.clear();
@@ -919,11 +964,15 @@ export class Visualizer extends Events<VisualizerEvents> {
     this.wrapper.addEventListener("wheel", this.handleScroll, {
       passive: true,
     });
+    this.wrapper.addEventListener("gesturestart", this.handleGestureStart, { passive: false });
+    this.wrapper.addEventListener("gesturechange", this.handleGestureChange, { passive: false });
+    this.wrapper.addEventListener("gestureend", this.handleGestureEnd, { passive: false });
     this.wrapper.addEventListener("click", this.handleSeek);
     this.wrapper.addEventListener("mousedown", this.handleMouseDown);
 
     this.wrapper.addEventListener("scroll", (_e) => {
       const scrollLeft = this.wrapper.scrollLeft / this.fullWidth;
+      if (Math.abs(scrollLeft - this.scrollLeft) < 1e-9) return;
       this.wf.invoke("scroll", [scrollLeft]);
       this._setScrollLeft(scrollLeft);
     });
@@ -949,6 +998,9 @@ export class Visualizer extends Events<VisualizerEvents> {
     // DOM events
     this.wrapper.removeEventListener("wheel", this.preventScrollX);
     this.wrapper.removeEventListener("wheel", this.handleScroll);
+    this.wrapper.removeEventListener("gesturestart", this.handleGestureStart);
+    this.wrapper.removeEventListener("gesturechange", this.handleGestureChange);
+    this.wrapper.removeEventListener("gestureend", this.handleGestureEnd);
     this.wrapper.removeEventListener("click", this.handleSeek);
     this.wrapper.removeEventListener("mousedown", this.handleMouseDown);
 
@@ -1030,42 +1082,228 @@ export class Visualizer extends Events<VisualizerEvents> {
 
   private handleScroll = (e: WheelEvent) => {
     if (!this.wf.loaded) return;
+    // Only a confirmed pinch takes over the pending frame; two-finger scroll keeps flowing
+    if (this.pinchActive) return;
 
-    if (this.isZooming(e)) {
-      // Store the current time position before zooming
-      const currentTimePosition = this.wf.currentTime;
+    const zooming = this.isZooming(e);
+    if (!zooming && this.zoom === 1) return;
 
-      // Calculate zoom delta based on trackpad sensitivity
-      const zoomDelta = e.deltaY * 0.1;
-      const newZoom = this.zoom * (1 - zoomDelta);
+    const delta = zooming
+      ? this.normalizeWheelDelta(e.deltaY, e.deltaMode)
+      : this.normalizeWheelDelta(this.primaryWheelDelta(e), e.deltaMode);
+    if (delta === 0) return;
 
-      // Set the new zoom level
-      requestAnimationFrame(() => {
-        this.setZoom(newZoom);
-        this.updateCursorToTime(currentTimePosition);
-        // If the audio is not playing, we need to transfer the image to ensure the cursor is updated accurately
-        if (!this.wf.playing) {
-          this.transferImage();
-        }
-      });
-    } else if (this.zoom > 1) {
-      // Base values
-      const maxScroll = this.scrollWidth;
-      const maxRelativeScroll = (maxScroll / this.fullWidth) * this.zoom;
-      const delta = (Math.abs(e.deltaX) === 0 ? e.deltaY : e.deltaX) * this.zoom * 1.25;
-      const position = this.scrollLeft * this.zoom;
+    const pending = (this.pendingWheel ??= { zoomDelta: 0, panDelta: 0, clientX: e.clientX, clientY: e.clientY });
+    if (zooming) {
+      pending.zoomDelta += delta;
+    } else {
+      pending.panDelta += delta;
+    }
+    pending.clientX = e.clientX;
+    pending.clientY = e.clientY;
 
-      // Values for the update
-      const currentSroll = maxScroll * position;
-      const newPosition = Math.max(0, currentSroll + delta);
-      const newRelativePosition = clamp(newPosition / maxScroll, 0, maxRelativeScroll);
-      const scrollLeft = newRelativePosition / this.zoom;
+    if (this.wheelRafId === null) {
+      this.wheelRafId = requestAnimationFrame(this.flushWheel);
+    }
+  };
 
-      if (scrollLeft !== this.scrollLeft) {
-        this.wf.invoke("scroll", [scrollLeft]);
-        this.setScrollLeft(scrollLeft);
+  private handleGestureStart = (e: Event) => {
+    const gesture = e as WebKitGestureEvent;
+
+    gesture.preventDefault();
+    this.pinchSnapshot = null;
+    this.pendingGestureScale = null;
+    this.pinchStartZoom = null;
+    this.pinchAnchor = null;
+    this.pinchActive = false;
+    if (!this.wf.loaded) return;
+
+    this.pinchStartZoom = this.zoom;
+    this.pinchAnchor = this.getZoomAnchor(gesture.clientX, gesture.clientY);
+  };
+
+  private handleGestureChange = (e: Event) => {
+    const gesture = e as WebKitGestureEvent;
+
+    gesture.preventDefault();
+    if (!this.wf.loaded || this.pinchStartZoom === null || !this.pinchAnchor) return;
+    if (!Number.isFinite(gesture.scale)) return;
+
+    if (!this.pinchActive && Math.abs(gesture.scale - 1) > PINCH_ACTIVATION_THRESHOLD) {
+      this.pinchActive = true;
+      this.createPinchSnapshot();
+    }
+    if (!this.pinchActive) return;
+
+    this.pendingGestureScale = gesture.scale;
+    if (this.wheelRafId === null) {
+      this.wheelRafId = requestAnimationFrame(this.flushWheel);
+    }
+  };
+
+  private handleGestureEnd = (e: Event) => {
+    const gesture = e as WebKitGestureEvent;
+
+    gesture.preventDefault();
+
+    const baseZoom = this.pinchStartZoom;
+    const anchor = this.pinchAnchor;
+    const wasActive = this.pinchActive;
+    const scale = Number.isFinite(gesture.scale) ? gesture.scale : this.pendingGestureScale;
+
+    if (this.pendingGestureScale !== null && this.wheelRafId !== null) {
+      cancelAnimationFrame(this.wheelRafId);
+      this.wheelRafId = null;
+    }
+    this.pendingGestureScale = null;
+    this.pinchStartZoom = null;
+    this.pinchAnchor = null;
+    this.pinchActive = false;
+
+    if (!this.wf.loaded || !wasActive || baseZoom === null || !anchor || scale === null || !Number.isFinite(scale)) {
+      this.pinchSnapshot = null;
+      return;
+    }
+
+    const newZoom = clamp(baseZoom * scale, 1, this.maxZoom);
+    if (newZoom !== this.zoom) this.applyZoomAtAnchor(newZoom, anchor);
+    this.pinchSnapshot = null;
+  };
+
+  private flushWheel = () => {
+    this.wheelRafId = null;
+
+    if (this.pendingGestureScale !== null) {
+      const scale = this.pendingGestureScale;
+      const baseZoom = this.pinchStartZoom;
+      const anchor = this.pinchAnchor;
+
+      this.pendingGestureScale = null;
+      this.pendingWheel = null;
+
+      if (baseZoom !== null && anchor && this.pinchActive && !this.isDestroyed && this.wf.loaded) {
+        this.applyPinchPreview(scale);
+      }
+      return;
+    }
+
+    const pending = this.pendingWheel;
+    this.pendingWheel = null;
+
+    if (!pending || this.isDestroyed || !this.wf.loaded) return;
+    if (pending.zoomDelta !== 0) this.zoomAtAnchor(pending.zoomDelta, pending.clientX, pending.clientY);
+    if (pending.panDelta !== 0) this.panByPixels(pending.panDelta);
+  };
+
+  private createPinchSnapshot() {
+    const canvas = this.getLayer("main")?.canvas;
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+
+    const snapshot = document.createElement("canvas");
+    snapshot.width = canvas.width;
+    snapshot.height = canvas.height;
+    const ctx = snapshot.getContext("2d");
+    if (!ctx) return;
+
+    ctx.drawImage(canvas, 0, 0);
+    this.pinchSnapshot = snapshot;
+  }
+
+  private applyPinchPreview(scale: number) {
+    if (!this.pinchSnapshot || this.pinchStartZoom === null || !this.pinchAnchor || this.zoom <= 0) return;
+
+    const canvas = this.getLayer("main")?.canvas;
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const newZoom = clamp(this.pinchStartZoom * scale, 1, this.maxZoom);
+    const s = newZoom / this.zoom;
+    const anchorBackingX = this.pinchAnchor.screenX * (canvas.width / (canvas.clientWidth || this.width));
+    // x' = dx + s * x, so dx = anchor * (1 - s) keeps the anchor at the same screen x
+    const dx = anchorBackingX * (1 - s);
+
+    // Preview writes into the bitmap; a later transferImage may cover it until the next gesturechange redraws from the snapshot
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(this.pinchSnapshot, dx, 0, this.pinchSnapshot.width * s, this.pinchSnapshot.height);
+    ctx.restore();
+  }
+
+  private normalizeWheelDelta(delta: number, deltaMode: number) {
+    const pixels =
+      deltaMode === 1 ? delta * WHEEL_LINE_HEIGHT : deltaMode === 2 ? delta * this.container.clientHeight : delta;
+
+    return clamp(pixels, -MAX_WHEEL_DELTA, MAX_WHEEL_DELTA);
+  }
+
+  private primaryWheelDelta(e: WheelEvent) {
+    return Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  }
+
+  private zoomAtAnchor(delta: number, clientX: number, clientY: number) {
+    const anchor = this.getZoomAnchor(clientX, clientY);
+    const newZoom = clamp(this.zoom * Math.exp(-delta * ZOOM_SENSITIVITY), 1, this.maxZoom);
+
+    if (newZoom === this.zoom) return;
+
+    this.applyZoomAtAnchor(newZoom, anchor);
+  }
+
+  private applyZoomAtAnchor(newZoom: number, anchor: ZoomAnchor) {
+    this.zoom = clamp(newZoom, 1, this.maxZoom);
+    this.getSamplesPerPx();
+    // Expand the scroll area before writing scrollLeft so the browser does not clamp the new offset
+    this.updateScrollFiller();
+
+    const maxScroll = this.scrollWidth / this.fullWidth;
+    const scrollLeft = clamp(anchor.position - anchor.screenX / this.fullWidth, 0, maxScroll);
+    this.scrollLeft = scrollLeft;
+    this.wrapper.scrollLeft = scrollLeft * this.fullWidth;
+
+    this.wf.invoke("zoom", [this.zoom]);
+    this.wf.invoke("scroll", [scrollLeft]);
+    this.draw();
+    this.updateCursorToTime(this.wf.currentTime);
+    // If the audio is not playing, we need to transfer the image to ensure the cursor is updated accurately
+    if (!this.wf.playing) {
+      this.transferImage();
+    }
+  }
+
+  private getZoomAnchor(clientX: number, clientY: number): ZoomAnchor {
+    const rect = this.container.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    const waveformTop = this.getLayer("timeline")?.isVisible ? this.reservedSpace : 0;
+
+    if (x >= 0 && x <= this.width && y >= waveformTop && y <= this.height) {
+      return { position: this.scrollLeft + x / this.fullWidth, screenX: x };
+    }
+
+    if (this.wf.duration > 0) {
+      const playheadPosition = this.wf.currentTime / this.wf.duration;
+      const playheadX = (playheadPosition - this.scrollLeft) * this.fullWidth;
+
+      if (playheadPosition >= 0 && playheadPosition <= 1 && playheadX >= 0 && playheadX <= this.width) {
+        return { position: playheadPosition, screenX: playheadX };
       }
     }
+
+    return { position: this.scrollLeft + 0.5 / this.zoom, screenX: this.width / 2 };
+  }
+
+  private panByPixels(delta: number) {
+    const maxScroll = this.scrollWidth / this.fullWidth;
+    const scrollLeft = clamp((this.getScrollLeftPx() + delta) / this.fullWidth, 0, maxScroll);
+
+    if (scrollLeft === this.scrollLeft) return;
+
+    this.wf.invoke("scroll", [scrollLeft]);
+    this.setScrollLeft(scrollLeft);
+    // The epsilon guard drops the scroll echo, so the pan must draw explicitly
+    this.draw();
   };
 
   private updatePosition() {

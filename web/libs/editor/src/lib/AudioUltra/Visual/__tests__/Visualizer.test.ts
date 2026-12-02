@@ -133,6 +133,18 @@ describe("Visualizer", () => {
     copy.forEach((cb) => (cb as (time: number) => void)(0));
   }
 
+  function flushWheelFrame() {
+    jest.advanceTimersByTime(20);
+    flushRaf();
+  }
+
+  function dispatchGesture(wrapper: HTMLElement, type: string, scale: number, clientX = 200, clientY = 30) {
+    const event = new Event(type, { bubbles: true, cancelable: true });
+    Object.assign(event, { scale, clientX, clientY });
+    wrapper.dispatchEvent(event);
+    return event;
+  }
+
   describe("constructor", () => {
     it("creates visualizer with container and waveform", () => {
       const vis = createVisualizer();
@@ -605,6 +617,222 @@ describe("Visualizer", () => {
       vis.setZoom(2);
       const wrapper = (vis as any).wrapper;
       wrapper.dispatchEvent(new WheelEvent("wheel", { deltaY: 20, deltaX: 0, ctrlKey: false, bubbles: true }));
+      vis.destroy();
+    });
+
+    it("wheel zoom converts line-mode delta to pixels", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      const wrapper = (vis as any).wrapper;
+      wrapper.dispatchEvent(new WheelEvent("wheel", { deltaY: -1, deltaMode: 1, ctrlKey: true, bubbles: true }));
+      flushWheelFrame();
+      expect(vis.getZoom()).toBeCloseTo(Math.exp(16 * 0.002), 6);
+      vis.destroy();
+    });
+
+    it("wheel zoom clamps each event and applies one exponential step per frame", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      const wrapper = (vis as any).wrapper;
+      wrapper.dispatchEvent(new WheelEvent("wheel", { deltaY: -500, ctrlKey: true, bubbles: true }));
+      wrapper.dispatchEvent(new WheelEvent("wheel", { deltaY: -10, ctrlKey: true, bubbles: true }));
+      flushWheelFrame();
+      expect(vis.getZoom()).toBeCloseTo(Math.exp((100 + 10) * 0.002), 6);
+      expect((mockWaveform.invoke as jest.Mock).mock.calls.filter(([name]) => name === "zoom")).toHaveLength(1);
+      vis.destroy();
+    });
+
+    it("wheel zoom keeps the point under the pointer at the same screen x", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      vis.setZoom(2);
+      vis.setScrollLeft(0.1);
+      const pointerX = 200;
+      const before = vis.getScrollLeft() + pointerX / vis.fullWidth;
+      const wrapper = (vis as any).wrapper;
+      wrapper.dispatchEvent(
+        new WheelEvent("wheel", { deltaY: -10, ctrlKey: true, clientX: pointerX, clientY: 30, bubbles: true }),
+      );
+      flushWheelFrame();
+      expect(vis.getScrollLeft() + pointerX / vis.fullWidth).toBeCloseTo(before, 6);
+      vis.destroy();
+    });
+
+    it("wheel zoom falls back to the playhead and then to the view center", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      vis.setZoom(2);
+      vis.setScrollLeft(0.1);
+      const wrapper = (vis as any).wrapper;
+      const offWaveform = {
+        deltaY: -10,
+        ctrlKey: true,
+        clientX: 200,
+        clientY: 500,
+        bubbles: true,
+      } as WheelEventInit;
+
+      mockWaveform.currentTime = 5;
+      wrapper.dispatchEvent(new WheelEvent("wheel", offWaveform));
+      flushWheelFrame();
+      expect((0.5 - vis.getScrollLeft()) * vis.fullWidth).toBeCloseTo(640, 3);
+
+      const centerBefore = vis.getScrollLeft() + 0.5 / vis.getZoom();
+      mockWaveform.currentTime = 9.5;
+      wrapper.dispatchEvent(new WheelEvent("wheel", offWaveform));
+      flushWheelFrame();
+      expect(vis.getScrollLeft() + 0.5 / vis.getZoom()).toBeCloseTo(centerBefore, 6);
+      vis.destroy();
+    });
+
+    it("wheel pan moves by the main-axis delta in screen pixels regardless of zoom", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      vis.setZoom(2);
+      vis.setScrollLeft(0.1);
+      const beforePx = vis.getScrollLeftPx();
+      const wrapper = (vis as any).wrapper;
+      wrapper.dispatchEvent(new WheelEvent("wheel", { deltaX: 20, deltaY: 5, bubbles: true }));
+      flushWheelFrame();
+      expect(vis.getScrollLeftPx() - beforePx).toBeCloseTo(20, 6);
+      vis.destroy();
+    });
+
+    it("wheel pan stops at the end and is ignored at zoom 1", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      const wrapper = (vis as any).wrapper;
+      wrapper.dispatchEvent(new WheelEvent("wheel", { deltaX: 20, bubbles: true }));
+      flushWheelFrame();
+      expect((mockWaveform.invoke as jest.Mock).mock.calls.filter(([name]) => name === "scroll")).toHaveLength(0);
+
+      vis.setZoom(2);
+      const maxScroll = vis.scrollWidth / vis.fullWidth;
+      vis.setScrollLeft(maxScroll);
+      wrapper.dispatchEvent(new WheelEvent("wheel", { deltaX: 50, bubbles: true }));
+      flushWheelFrame();
+      expect(vis.getScrollLeft()).toBeCloseTo(maxScroll, 6);
+      vis.destroy();
+    });
+
+    it("Safari pinch activates only past the threshold and snapshots the bitmap", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      vis.setZoom(2);
+      vis.setScrollLeft(0.1);
+      const wrapper = (vis as any).wrapper;
+      const start = dispatchGesture(wrapper, "gesturestart", 1);
+      expect(start.defaultPrevented).toBe(true);
+      const anchor = (vis as any).pinchAnchor.position;
+
+      const tiny = dispatchGesture(wrapper, "gesturechange", 1.005);
+      expect(tiny.defaultPrevented).toBe(true);
+      flushWheelFrame();
+      expect((vis as any).pinchActive).toBe(false);
+      expect(vis.getZoom()).toBe(2);
+      expect((vis as any).pinchSnapshot).toBeNull();
+
+      const beforePx = vis.getScrollLeftPx();
+      wrapper.dispatchEvent(new WheelEvent("wheel", { deltaX: 20, bubbles: true }));
+      flushWheelFrame();
+      expect(vis.getScrollLeftPx() - beforePx).toBeCloseTo(20, 6);
+
+      const change = dispatchGesture(wrapper, "gesturechange", 1.2);
+      expect(change.defaultPrevented).toBe(true);
+      flushWheelFrame();
+      expect((vis as any).pinchActive).toBe(true);
+      expect(vis.getZoom()).toBe(2);
+      expect((vis as any).pinchSnapshot).toBeTruthy();
+
+      dispatchGesture(wrapper, "gestureend", 2);
+      expect(vis.getZoom()).toBeCloseTo(4, 6);
+      expect(vis.getScrollLeft() + 200 / vis.fullWidth).toBeCloseTo(anchor, 6);
+      expect((vis as any).pinchSnapshot).toBeNull();
+      vis.destroy();
+    });
+
+    it("gestureend commits the final scale once and clears gesture state", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      const wrapper = (vis as any).wrapper;
+      dispatchGesture(wrapper, "gesturestart", 1);
+      dispatchGesture(wrapper, "gesturechange", 1.5);
+      flushWheelFrame();
+      const end = dispatchGesture(wrapper, "gestureend", 1.8);
+      expect(end.defaultPrevented).toBe(true);
+      expect(vis.getZoom()).toBeCloseTo(1.8, 6);
+      expect((vis as any).wheelRafId).toBeNull();
+      expect((vis as any).pinchStartZoom).toBeNull();
+      expect((vis as any).pinchAnchor).toBeNull();
+      expect((vis as any).pinchActive).toBe(false);
+      expect((vis as any).pendingGestureScale).toBeNull();
+      expect((vis as any).pinchSnapshot).toBeNull();
+      vis.destroy();
+    });
+
+    it("pinch preview draws the snapshot bitmap without a waveform redraw", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      jest.advanceTimersByTime(20);
+      flushRaf();
+      const wrapper = (vis as any).wrapper;
+      const mainCanvas = vis.getLayer("main")!.canvas as HTMLCanvasElement;
+      const ctx = mainCanvas.getContext("2d")!;
+      const drawImageSpy = jest.spyOn(ctx, "drawImage");
+      const renderSpy = jest.spyOn(vis, "renderAvailableChannels");
+      const drawSpy = jest.spyOn(vis as any, "draw");
+
+      dispatchGesture(wrapper, "gesturestart", 1);
+      dispatchGesture(wrapper, "gesturechange", 1.2);
+      drawImageSpy.mockClear();
+      flushWheelFrame();
+      expect(drawImageSpy).toHaveBeenCalledWith(
+        (vis as any).pinchSnapshot,
+        expect.any(Number),
+        0,
+        expect.any(Number),
+        expect.any(Number),
+      );
+      expect(renderSpy).not.toHaveBeenCalled();
+      expect(drawSpy).not.toHaveBeenCalled();
+
+      dispatchGesture(wrapper, "gestureend", 1.2);
+      expect(renderSpy).toHaveBeenCalledTimes(1);
+      expect((vis as any).pinchSnapshot).toBeNull();
+      vis.destroy();
+    });
+
+    it("wheel pan draws exactly once per frame", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      jest.advanceTimersByTime(20);
+      flushRaf();
+      vis.setZoom(2);
+      vis.setScrollLeft(0.1);
+      const drawSpy = jest.spyOn(vis as any, "draw");
+      const wrapper = (vis as any).wrapper;
+
+      wrapper.dispatchEvent(new WheelEvent("wheel", { deltaX: 20, bubbles: true }));
+      flushWheelFrame();
+      expect(drawSpy).toHaveBeenCalledTimes(1);
+      vis.destroy();
+    });
+
+    it("scroll events matching our own scrollLeft writes do not re-invoke scroll", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      vis.setZoom(2);
+      const wrapper = (vis as any).wrapper;
+      vis.setScrollLeft(0.1);
+      (mockWaveform.invoke as jest.Mock).mockClear();
+
+      wrapper.scrollLeft = 0.1 * vis.fullWidth;
+      wrapper.dispatchEvent(new Event("scroll"));
+      expect((mockWaveform.invoke as jest.Mock).mock.calls.filter(([name]) => name === "scroll")).toHaveLength(0);
+
+      wrapper.scrollLeft = 0.2 * vis.fullWidth;
+      wrapper.dispatchEvent(new Event("scroll"));
+      expect((mockWaveform.invoke as jest.Mock).mock.calls.filter(([name]) => name === "scroll")).toHaveLength(1);
       vis.destroy();
     });
 
