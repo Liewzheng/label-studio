@@ -788,6 +788,10 @@ describe("Visualizer", () => {
       flushWheelFrame();
       expect(drawImageSpy).toHaveBeenCalledWith(
         (vis as any).pinchSnapshot,
+        0,
+        0,
+        expect.any(Number),
+        expect.any(Number),
         expect.any(Number),
         0,
         expect.any(Number),
@@ -799,6 +803,66 @@ describe("Visualizer", () => {
       dispatchGesture(wrapper, "gestureend", 1.2);
       expect(renderSpy).toHaveBeenCalledTimes(1);
       expect((vis as any).pinchSnapshot).toBeNull();
+      vis.destroy();
+    });
+
+    it("pinch preview crops the timeline band and renders the ruler at preview state", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      jest.advanceTimersByTime(20);
+      flushRaf();
+      vis.reserveSpace({ height: 20 });
+      const wrapper = (vis as any).wrapper;
+      const mainCanvas = vis.getLayer("main")!.canvas as HTMLCanvasElement;
+      const ctx = mainCanvas.getContext("2d")!;
+      const drawImageSpy = jest.spyOn(ctx, "drawImage");
+      const renderTimelineSpy = mockWaveform.renderTimeline as jest.Mock;
+      renderTimelineSpy.mockClear();
+      const zoomBefore = vis.getZoom();
+      const scrollBefore = vis.getScrollLeft();
+      const wrapperScrollBefore = wrapper.scrollLeft;
+
+      dispatchGesture(wrapper, "gesturestart", 1);
+      dispatchGesture(wrapper, "gesturechange", 1.2);
+      drawImageSpy.mockClear();
+      flushWheelFrame();
+
+      const snapshot = (vis as any).pinchSnapshot;
+      const snapshotCall = drawImageSpy.mock.calls.find((args) => args[0] === snapshot);
+      expect(snapshotCall?.[2]).toBe(20);
+      expect(snapshotCall?.[4]).toBe(snapshot.height - 20);
+      expect(snapshotCall?.[6]).toBe(20);
+      expect(renderTimelineSpy).toHaveBeenCalledTimes(1);
+      expect(vis.getZoom()).toBe(zoomBefore);
+      expect(vis.getScrollLeft()).toBe(scrollBefore);
+      expect(wrapper.scrollLeft).toBe(wrapperScrollBefore);
+      vis.destroy();
+    });
+
+    it("pinch preview skips the ruler when the timeline layer is hidden", () => {
+      const vis = createVisualizer();
+      initVisualizer(vis);
+      jest.advanceTimersByTime(20);
+      flushRaf();
+      vis.reserveSpace({ height: 20 });
+      vis.getLayer("timeline")!.setVisibility(false);
+      const wrapper = (vis as any).wrapper;
+      const mainCanvas = vis.getLayer("main")!.canvas as HTMLCanvasElement;
+      const ctx = mainCanvas.getContext("2d")!;
+      const drawImageSpy = jest.spyOn(ctx, "drawImage");
+      const renderTimelineSpy = mockWaveform.renderTimeline as jest.Mock;
+      renderTimelineSpy.mockClear();
+
+      dispatchGesture(wrapper, "gesturestart", 1);
+      dispatchGesture(wrapper, "gesturechange", 1.2);
+      drawImageSpy.mockClear();
+      flushWheelFrame();
+
+      const snapshot = (vis as any).pinchSnapshot;
+      const snapshotCall = drawImageSpy.mock.calls.find((args) => args[0] === snapshot);
+      expect(snapshotCall?.[2]).toBe(0);
+      expect(snapshotCall?.[4]).toBe(snapshot.height);
+      expect(renderTimelineSpy).not.toHaveBeenCalled();
       vis.destroy();
     });
 

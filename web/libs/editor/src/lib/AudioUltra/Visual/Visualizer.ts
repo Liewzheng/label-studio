@@ -1217,18 +1217,53 @@ export class Visualizer extends Events<VisualizerEvents> {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const newZoom = clamp(this.pinchStartZoom * scale, 1, this.maxZoom);
-    const s = newZoom / this.zoom;
-    const anchorBackingX = this.pinchAnchor.screenX * (canvas.width / (canvas.clientWidth || this.width));
+    const previewZoom = clamp(this.pinchStartZoom * scale, 1, this.maxZoom);
+    const s = previewZoom / this.zoom;
+    const backingRatio = canvas.width / (canvas.clientWidth || this.width);
+    const anchorBackingX = this.pinchAnchor.screenX * backingRatio;
     // x' = dx + s * x, so dx = anchor * (1 - s) keeps the anchor at the same screen x
     const dx = anchorBackingX * (1 - s);
+
+    const timelineLayer = this.getLayer("timeline");
+    const bandHeight = timelineLayer?.isVisible ? Math.round(this.reservedSpace * backingRatio) : 0;
+    const cropTop = this.timelinePlacement === "bottom" ? 0 : bandHeight;
+    const sourceHeight = Math.max(0, this.pinchSnapshot.height - bandHeight);
+    const originalZoom = this.zoom;
+    const originalScrollLeft = this.scrollLeft;
 
     // Preview writes into the bitmap; a later transferImage may cover it until the next gesturechange redraws from the snapshot
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(this.pinchSnapshot, dx, 0, this.pinchSnapshot.width * s, this.pinchSnapshot.height);
-    ctx.restore();
+    try {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(
+        this.pinchSnapshot,
+        0,
+        cropTop,
+        this.pinchSnapshot.width,
+        sourceHeight,
+        dx,
+        cropTop,
+        this.pinchSnapshot.width * s,
+        sourceHeight,
+      );
+
+      if (timelineLayer?.isVisible) {
+        this.zoom = previewZoom;
+        const maxScroll = this.scrollWidth / this.fullWidth;
+        this.scrollLeft = clamp(this.pinchAnchor.position - this.pinchAnchor.screenX / this.fullWidth, 0, maxScroll);
+        try {
+          // Render the ruler at preview zoom without writing wrapper.scrollLeft or compositing the waveform
+          this.wf.renderTimeline();
+          ctx.drawImage(timelineLayer.canvas, 0, 0);
+        } finally {
+          this.zoom = originalZoom;
+          this.scrollLeft = originalScrollLeft;
+        }
+      }
+    } finally {
+      ctx.restore();
+    }
   }
 
   private normalizeWheelDelta(delta: number, deltaMode: number) {
